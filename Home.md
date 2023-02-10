@@ -26,7 +26,7 @@ Esimerkiksi jos sovellus tarvitsee **Qt**-käyttöliittymän kirjastoja, ne asen
 
 ### Pyinstaller
 
-Ohjelman avulla luodaan ajettava tiedosto Python-projektista. Se asennetaan komennolle `pip install -U pyinstaller`. Sovelluksen pääohjelman ( maintainGui.py) avulla luodaan esimääritys tulevasta sovelluksesta komennolla `pyinstaller maintainGui.py` Se luo `build` ja `dist` hakemistot joihin ohjelman ajokelpoinen koodi luodaan. Projektin juurihakemistoon luodaan `spec`-tiedosto, esimerkissä `maintainGui.spec` tiedostoa muokkaamalla sisällytetään tarvittavat muut tiedostot asennusohjelmaan.
+Ohjelman avulla luodaan ajettava tiedosto Python-projektista. Se asennetaan komennolle `pip install -U pyinstaller`. Sovelluksen pääohjelman ( maintainGui.py) avulla luodaan esimääritys tulevasta sovelluksesta komennolla `pyinstaller maintainGui.py` Se luo `build` ja `dist` hakemistot, joihin ohjelman ajokelpoinen koodi luodaan. Projektin juurihakemistoon luodaan `spec`-tiedosto, esimerkissä `maintainGui.spec` tiedostoa muokkaamalla sisällytetään tarvittavat muut tiedostot asennusohjelmaan.
 
 ```
 # -*- mode: python ; coding: utf-8 -*-
@@ -69,3 +69,8 @@ exe = EXE(
     console=False,
 ``` 
 `datas`-osioon lisätään asennukseen tarvittavat tiedostot, kuten python-moduulit, ui-tiedostot tai sovelluksen käyttämät datatiedostot. Jos halutaan poistaa Python-konsoli, asetetaan `console`-parametrin arvoksi `False`.
+
+Kun `spec`-tiedosto on tallennettu, luodaan sovellus sen perusteella uudelleen komennolla `pyinstaller maintainGui.spec`. Tämän jälkeen `dist`-hakemistosta löytyy ajettava tiedosto sekä muut sovelluksen vaatimat tiedostot.
+
+![image](https://user-images.githubusercontent.com/24242044/218104335-559819d9-1ff1-4bfa-8b25-22cde5e69b59.png)
+
