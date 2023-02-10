@@ -9,6 +9,9 @@ Python-sovellus vaatii käyttäjältä Python-tulkin toimiakseen. Jos halutaan t
 2. Luodaan Python-virtuaaliympäristö
 3. Päivitetään `pip` uusimpaan versioon
 4. Ladataan tarvittavat ulkoiset kirjastot `pip`-komentojen avulla
+5. Lisätään `pyinstaller`-työkalu exe-tiedoston luontiin
+6. Luodaan esiversio ohjelmasta
+7. Määritellään tarvittavat tiedostot `.spec`-tiedostoon 
 
 ### Virtuaaliympäristön luominen
 Jotta sovelluksen vaatimat kirjastot eivät sotkisi koneen muiden Python-ohjelmien toimintaa, luodaan virtuaaliympäristö, jonka Python-tulkkia käytetään sovelluksen ohjelmoinnissa, ja johon lisäkirjastot asennetaan.
@@ -21,3 +24,48 @@ Sovellus saattaa käyttää kirjastoja. Python-terminologiassa kaikki Python-tie
 
 Esimerkiksi jos sovellus tarvitsee **Qt**-käyttöliittymän kirjastoja, ne asennetaan komennolla `pip install PyQt5`. Ennen kirjastojen asennusta kannattaa päivittää kirjastojen asennusohjelma komennolla `pip install --upgrade pip`.
 
+### Pyinstaller
+
+Ohjelman avulla luodaan ajettava tiedosto Python-projektista. Se asennetaan komennolle `pip install -U pyinstaller`. Sovelluksen pääohjelman ( maintainGui.py) avulla luodaan esimääritys tulevasta sovelluksesta komennolla `pyinstaller maintainGui.py` Se luo `build` ja `dist` hakemistot joihin ohjelman ajokelpoinen koodi luodaan. Projektin juurihakemistoon luodaan `spec`-tiedosto, esimerkissä `maintainGui.spec` tiedostoa muokkaamalla sisällytetään tarvittavat muut tiedostot asennusohjelmaan.
+
+```
+# -*- mode: python ; coding: utf-8 -*-
+
+
+block_cipher = None
+
+
+a = Analysis(
+    ['maintainGui.py'],
+    pathex=[],
+    binaries=[],
+    datas=[('MainWindow.ui', '.'), ('dictionaryMaintain.py', '.'),
+    ('default_theme.xml', '.'), ('my_theme.xml', '.'),
+    ('dialogs.py', '.'), ('joukahainenDialog.ui', '.'),
+    ('settingsDialog.ui', '.'), ('sizeDialog.ui', '.'),
+    ('sanitizeDictionary.ui', '.'), ('settings.json', '.')],
+    hiddenimports=[],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    win_no_prefer_redirects=False,
+    win_private_assemblies=False,
+    cipher=block_cipher,
+    noarchive=False,
+)
+pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name='maintainGui',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    console=False,
+``` 
+`datas`-osioon lisätään asennukseen tarvittavat tiedostot, kuten python-moduulit, ui-tiedostot tai sovelluksen käyttämät datatiedostot. Jos halutaan poistaa Python-konsoli, asetetaan `console`-parametrin arvoksi `False`.
