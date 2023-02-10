@@ -11,7 +11,8 @@ Python-sovellus vaatii käyttäjältä Python-tulkin toimiakseen. Jos halutaan t
 4. Ladataan tarvittavat ulkoiset kirjastot `pip`-komentojen avulla
 5. Lisätään `pyinstaller`-työkalu exe-tiedoston luontiin
 6. Luodaan esiversio ohjelmasta
-7. Määritellään tarvittavat tiedostot `.spec`-tiedostoon 
+7. Määritellään tarvittavat tiedostot `.spec`-tiedostoon
+8. Luodaan lopullinen sovellus `spec`-tiedoston pohjalta 
 
 ### Virtuaaliympäristön luominen
 Jotta sovelluksen vaatimat kirjastot eivät sotkisi koneen muiden Python-ohjelmien toimintaa, luodaan virtuaaliympäristö, jonka Python-tulkkia käytetään sovelluksen ohjelmoinnissa, ja johon lisäkirjastot asennetaan.
