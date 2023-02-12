@@ -89,4 +89,81 @@ Kun `spec`-tiedosto on tallennettu, luodaan sovellus sen perusteella uudelleen k
 
 ## NSIS-asennusohjelma
 
-Eräs suosituimmista asennusohjelmista on **null soft scriptable install system** NSIS. Ohjelman voi ladata osoitteesta https://nsis.sourceforge.io/Download. Yksinkertaisimmillaan sovellus tekee asennusohjelman käyttäjän määrittelemästä `zip`-tiedostosta. Tällöin ei kuitenkaan luoda käynnistysvalikon linkkejä, kuvakkeita työpöydälle tai asennuksen poisto-ohjelmaa (uninstaller)
+Eräs suosituimmista asennusohjelmista on **null soft scriptable install system** NSIS. Ohjelman voi ladata osoitteesta https://nsis.sourceforge.io/Download. Yksinkertaisimmillaan sovellus tekee asennusohjelman käyttäjän määrittelemästä `zip`-tiedostosta. Tällöin ei kuitenkaan luoda käynnistysvalikon linkkejä, kuvakkeita työpöydälle tai asennuksen poisto-ohjelmaa (uninstaller). Mikäli halutaan näitä toimintoja, on luotava erillinen `.nsi`-skripti asennusohjelman määrittelemiseksi. Seuraavassa koodikatkelmassa on esimerkki skriptin sisällöstä. Visual Studio Codeen voi ladata laajennuksen (NSIS by idleberg), jonka jälkeen Intelli Sense ymmärtää NSIS-skriptien syntaksin.
+
+```nsis
+# HUNSPELL DICTIONARY MAINTAINER INSTALLER WITH MODERN UI
+# =======================================================
+
+# Include Modern UI
+
+  !include "MUI2.nsh"
+
+# --- Include end
+
+# General
+
+  # Name and installer file name
+  Name "Hunspell Dictionary Maintainer "
+  OutFile "HSDMInstaller.exe"
+  Unicode True
+
+  # Default installation folder: user's application data directory
+  InstallDir "$LOCALAPPDATA\Hunspell Dictionary Maintainer"
+  
+  # Get installation folder from registry if available (reinstall)
+  InstallDirRegKey HKCU "Software\Hunspell Dictionary Maintainer" ""
+
+  # Request application privileges for Windows Vista or later
+  RequestExecutionLevel user
+
+# --- General end
+
+# Variable declarations
+
+  Var StartMenuFolder
+
+# --- Variable definitions end
+
+# Interface Settings
+  # Check if user really wants to abort
+  !define MUI_ABORTWARNING
+
+  # Show all languages, despite user's codepage
+  !define MUI_LANGDLL_ALLLANGUAGES
+
+# --- end Interface settings
+
+# Language Selection Dialog Settings
+
+  # Remember the installer language -> language not asked when installer restarted
+  !define MUI_LANGDLL_REGISTRY_ROOT "HKCU" 
+  !define MUI_LANGDLL_REGISTRY_KEY "Software\Hunspell Dictionary Maintainer" 
+  !define MUI_LANGDLL_REGISTRY_VALUENAME "Installer Language"
+
+# --- Language Selection Dialog Settings end
+
+# Pages
+  !insertmacro MUI_PAGE_WELCOME
+
+  # License file containing the GNU GPL 3 information
+  !insertmacro MUI_PAGE_LICENSE "LICENSE"
+
+  !insertmacro MUI_PAGE_COMPONENTS
+  !insertmacro MUI_PAGE_DIRECTORY
+  
+  # Start Menu Folder Page Configuration
+  !define MUI_STARTMENUPAGE_REGISTRY_ROOT "HKCU" 
+  !define MUI_STARTMENUPAGE_REGISTRY_KEY "Software\Hunspell Dictionary Maintainer" 
+  !define MUI_STARTMENUPAGE_REGISTRY_VALUENAME "Start Menu Folder"
+  
+  !insertmacro MUI_PAGE_STARTMENU Application $StartMenuFolder
+  
+  !insertmacro MUI_PAGE_INSTFILES
+  
+  !insertmacro MUI_UNPAGE_CONFIRM
+  !insertmacro MUI_UNPAGE_INSTFILES
+
+# --- Pages end
+
+```
