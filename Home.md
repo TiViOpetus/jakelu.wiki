@@ -167,3 +167,4 @@ Eräs suosituimmista asennusohjelmista on **null soft scriptable install system*
 # --- Pages end
 
 ```
+Laajennus pystyy myös kääntämään skriptin suoraan Visual Studio Codesta käsin. Koko skripti on luettavissa **Code**-sivulla. NSIS-ohjelman mukana tulee kattava käyttöohje ja joitakin esimerkkejä. Esimerkit eivät kuitenkaan ole suoraan sovellettavissa todellisiin töihin, mutta auttavat NSIS:n toiminnan ymmärtämisessä.
