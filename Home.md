@@ -89,11 +89,11 @@ Kun `spec`-tiedosto on tallennettu, luodaan sovellus sen perusteella uudelleen k
 
 ## NSIS-asennusohjelma
 
-Eräs suosituimmista asennusohjelmista on **null soft scriptable install system** NSIS. Ohjelman voi ladata osoitteesta https://nsis.sourceforge.io/Download. Yksinkertaisimmillaan sovellus tekee asennusohjelman käyttäjän määrittelemästä `zip`-tiedostosta. Tällöin ei kuitenkaan luoda käynnistysvalikon linkkejä, kuvakkeita työpöydälle tai asennuksen poisto-ohjelmaa (uninstaller). Mikäli halutaan näitä toimintoja, on luotava erillinen `.nsi`-skripti asennusohjelman määrittelemiseksi.
+Eräs suosituimmista asennusohjelmista on **NullSoft Scriptable Install System** (NSIS). Ohjelman voi ladata osoitteesta https://nsis.sourceforge.io/Download. Yksinkertaisimmillaan sovellus tekee asennusohjelman käyttäjän määrittelemästä `zip`-tiedostosta. Tällöin ei kuitenkaan luoda käynnistysvalikon linkkejä, kuvakkeita työpöydälle tai asennuksen poisto-ohjelmaa (uninstaller). Mikäli halutaan näitä toimintoja, on luotava erillinen `.nsi`-skripti asennusohjelman määrittelemiseksi.
 
 ![image](https://user-images.githubusercontent.com/24242044/218305482-02a13ed1-1d43-48d5-9265-e5d0d55b71e0.png)
 
-Seuraavassa koodikatkelmassa on esimerkki skriptin sisällöstä. Visual Studio Codeen voi ladata laajennuksen (NSIS by idleberg), jonka jälkeen Intelli Sense ymmärtää NSIS-skriptien syntaksin.
+Seuraavassa koodikatkelmassa on esimerkki skriptin sisällöstä. Visual Studio Codeen voi ladata laajennuksen (NSIS by idleberg), jonka jälkeen IntelliSense ymmärtää NSIS-skriptien syntaksin.
 
 ```nsis
 # HUNSPELL DICTIONARY MAINTAINER INSTALLER WITH MODERN UI
