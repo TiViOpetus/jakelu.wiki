@@ -91,8 +91,7 @@ Kun `spec`-tiedosto on tallennettu, luodaan sovellus sen perusteella uudelleen k
 
 Eräs suosituimmista asennusohjelmista on **null soft scriptable install system** NSIS. Ohjelman voi ladata osoitteesta https://nsis.sourceforge.io/Download. Yksinkertaisimmillaan sovellus tekee asennusohjelman käyttäjän määrittelemästä `zip`-tiedostosta. Tällöin ei kuitenkaan luoda käynnistysvalikon linkkejä, kuvakkeita työpöydälle tai asennuksen poisto-ohjelmaa (uninstaller). Mikäli halutaan näitä toimintoja, on luotava erillinen `.nsi`-skripti asennusohjelman määrittelemiseksi.
 
-![image](https://user-images.githubusercontent.com/24242044/218305418-d20496b5-a46e-4e39-b43d-907b72b49961.png)
-
+![image](https://user-images.githubusercontent.com/24242044/218305482-02a13ed1-1d43-48d5-9265-e5d0d55b71e0.png)
 
 Seuraavassa koodikatkelmassa on esimerkki skriptin sisällöstä. Visual Studio Codeen voi ladata laajennuksen (NSIS by idleberg), jonka jälkeen Intelli Sense ymmärtää NSIS-skriptien syntaksin.
 
