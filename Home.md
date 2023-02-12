@@ -21,7 +21,8 @@ Sovelluksen voi julkaista **Release**-sivulta, joka aukeaa klikkaamalla edellise
 6. Luodaan esiversio ohjelmasta (first build).
 7. Määritellään ohjelman tarvitsemat tiedostot `.spec`-tiedostoon.
 8. Luodaan lopullinen sovellus `spec`-tiedoston pohjalta.
-9. Luodaan sovelluksen asennusohjelma 
+9. Luodaan sovelluksen asennusohjelma
+10. Julkaistaan lähdekoodi, sovellus ja asennusohjelma Releases-sivulla. 
 
 ### Virtuaaliympäristön luominen
 Jotta sovelluksen vaatimat kirjastot eivät sotkisi koneen muiden Python-ohjelmien toimintaa, luodaan virtuaaliympäristö, jonka Python-tulkkia käytetään sovelluksen ohjelmoinnissa, ja johon lisäkirjastot asennetaan.
@@ -86,3 +87,6 @@ Kun `spec`-tiedosto on tallennettu, luodaan sovellus sen perusteella uudelleen k
 
 ![image](https://user-images.githubusercontent.com/24242044/218104335-559819d9-1ff1-4bfa-8b25-22cde5e69b59.png)
 
+## NSIS-asennusohjelma
+
+Eräs suosituimmista asennusohjelmista on **null soft scriptable install system** NSIS. Ohjelman voi ladata osoitteesta https://nsis.sourceforge.io/Download. Yksinkertaisimmillaan sovellus tekee asennusohjelman käyttäjän määrittelemästä `zip`-tiedostosta. Tällöin ei kuitenkaan luoda käynnistysvalikon linkkejä, kuvakkeita työpöydälle tai asennuksen poisto-ohjelmaa (uninstaller)
