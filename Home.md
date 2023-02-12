@@ -25,6 +25,8 @@ Sovellus saattaa käyttää kirjastoja. Python-terminologiassa kaikki Python-tie
 
 Esimerkiksi jos sovellus tarvitsee **Qt**-käyttöliittymän kirjastoja, ne asennetaan komennolla `pip install PyQt5`. Ennen kirjastojen asennusta kannattaa päivittää kirjastojen asennusohjelma komennolla `pip install --upgrade pip`.
 
+> :bulb: Jos osallistut useamman hengen ohjelmointiprojektiin, voit helpottaa kollegoiden työtä luomalla listan tarvittavista kirjastoista. Sen voi luoda terminaalissa komennolla: `pip freeze > reguirements.txt`. Kollegasi voivat tämän jälkeen tuoda omaan virtuaaliympäristöönsä tarvittavat kirjastot komennolla: `pip install -r requirements.txt`. **pip freeze**-komennon jälkeen tuleva `>`-merkki ohjaa komennon tulosteen tiedostoon. Sitä voi käyttää muissakin tilanteissa tallentamaan jonkin komennon tulokset tiedostoon.
+
 ### Pyinstaller
 
 Ohjelman avulla luodaan ajettava tiedosto Python-projektista. Se asennetaan komennolla `pip install -U pyinstaller`. Sovelluksen pääohjelman ( maintainGui.py) avulla luodaan esimääritys tulevasta sovelluksesta komennolla `pyinstaller maintainGui.py` Se luo `build` ja `dist` hakemistot, joihin ohjelman ajokelpoinen koodi luodaan. Projektin juurihakemistoon luodaan `spec`-tiedosto, esimerkissä `maintainGui.spec` tiedostoa muokkaamalla sisällytetään tarvittavat muut tiedostot asennusohjelmaan.
