@@ -3,16 +3,25 @@
 Python-sovellus vaatii käyttäjältä Python-tulkin toimiakseen. Jos halutaan tehdä ilman tulkkia toimiva sovellus, luodaan asennuspaketti, joka sisältää Python-linkkikirjaston (dll) ja tarvittavat Python-kirjastot ja -modulit sekä muut sovelluksen käyttämät tiedostot. Asennuspaketin lisäksi voidaan luoda asennusohjelma (installer).
 
 ## Jakelu Github-repositoriosta
+Github on tarkoitettu ensisijaisesti lähdekoodin versiohallintaa ja sovelluskehittäjien yhteistoimintaa varten. Sitä voi myös käyttää sovellusten jakelemiseen. **Code**-sivun oikeassa reunassa on välineet sovelluksen jakelua varten:
+
+![image](https://user-images.githubusercontent.com/24242044/218303934-ec841b41-107c-455d-80ce-dd94be6d640d.png)
+
+Sovelluksen voi julkaista **Release**-sivulta, joka aukeaa klikkaamalla edellisen kuvan Release-sanaa. Se näyttää seuraavalta:
+
+![image](https://user-images.githubusercontent.com/24242044/218304141-1edbe1ae-795e-484b-904d-383bb713ec68.png)
+
 
 ## Työvaiheet
-1. Kloonataan repositorio paikalliselle koneelle
-2. Luodaan Python-virtuaaliympäristö
-3. Päivitetään `pip` uusimpaan versioon
-4. Ladataan tarvittavat ulkoiset kirjastot `pip`-komentojen avulla
-5. Lisätään `pyinstaller`-työkalu exe-tiedoston luontiin
-6. Luodaan esiversio ohjelmasta
-7. Määritellään tarvittavat tiedostot `.spec`-tiedostoon
-8. Luodaan lopullinen sovellus `spec`-tiedoston pohjalta 
+1. Kloonataan repositorio paikalliselle koneelle.
+2. Luodaan Python-virtuaaliympäristö.
+3. Päivitetään `pip` uusimpaan versioon.
+4. Ladataan tarvittavat ulkoiset kirjastot `pip`-komentojen avulla.
+5. Lisätään `pyinstaller`-työkalu exe-tiedoston luontiin.
+6. Luodaan esiversio ohjelmasta (first build).
+7. Määritellään ohjelman tarvitsemat tiedostot `.spec`-tiedostoon.
+8. Luodaan lopullinen sovellus `spec`-tiedoston pohjalta.
+9. Luodaan sovelluksen asennusohjelma 
 
 ### Virtuaaliympäristön luominen
 Jotta sovelluksen vaatimat kirjastot eivät sotkisi koneen muiden Python-ohjelmien toimintaa, luodaan virtuaaliympäristö, jonka Python-tulkkia käytetään sovelluksen ohjelmoinnissa, ja johon lisäkirjastot asennetaan.
